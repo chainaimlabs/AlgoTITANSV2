@@ -1,0 +1,17 @@
+FIXES NEEDED:
+
+1. File: src/components/V3TradePlatform.tsx
+   Line: 319
+   Find: <span className="text-gray-500">Very High Risk (>700):</span>
+   Replace with: <span className="text-gray-500">Very High Risk (&gt;700):</span>
+   
+   Explanation: The > character needs to be HTML-encoded in JSX as &gt;
+
+2. File: src/contracts/SimpleCollateralLendingClient.ts
+   Line: 26  
+   Problem: Unterminated string literal in APP_SPEC constant
+   
+   This file appears to be auto-generated and may be corrupted. The APP_SPEC constant
+   has a massive JSON object with a base64-encoded string that appears incomplete.
+   
+   Solution: Regenerate this file using the algokit client generator command.
